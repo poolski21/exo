@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: exo-laravel
+    env: php
+    plan: free
+    branch: main
+    buildCommand: |
+      composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
+      npm install
+      npm run build
+    startCommand: php artisan serve --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: 'false'
+      - key: DB_CONNECTION
+        value: pgsql
+      - key: DB_URL
+        value: ''
+      - key: DB_HOST
+        value: ''
+      - key: DB_PORT
+        value: '5432'
+      - key: DB_DATABASE
+        value: ''
+      - key: DB_USERNAME
+        value: ''
+      - key: DB_PASSWORD
+        value: ''
+      - key: DB_SSLMODE
+        value: require
+      - key: APP_KEY
+        value: ''
+      - key: APP_URL
+        value: 'https://your-app.onrender.com'
+      - key: SESSION_DRIVER
+        value: database
+      - key: CACHE_STORE
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
